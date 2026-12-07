@@ -1,0 +1,328 @@
+<!doctype html>
+<!--
+  Proposal page template, slides first. Copy this file, replace every {{...}}
+  placeholder and the example blocks, keep the three scripts at the bottom as
+  they are. Write every placeholder in the reader's language.
+  Shape: a short slide deck (the proposal, fast and visual), then a compact
+  details part. Every <section> in <main> gets a free-text comment box; one
+  bar at the bottom copies answers and comments in a single paste.
+  The questions section is OPTIONAL: include it only when the sender needs an
+  answer to proceed, otherwise delete it - the scripts work without it.
+-->
+<html lang="{{sv|en}}" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Short title, 2-4 words}}</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.2.4/dist/index.global.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :where(.grid, .flex) > * { min-width: 0; }
+  :where(p, h1, h2, h3, li, td, th) { overflow-wrap: anywhere; }
+  body { background: #0b0d12; color: #e5e7eb; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .app { background: #111318; border: 1px solid #262a33; border-radius: 12px; }
+  .chip { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid #343a46; color: #cbd5e1; }
+  .deck { background: #111318; border: 1px solid #262a33; border-radius: 16px; position: relative; overflow: hidden; }
+  .slide { display: none; padding: 28px; min-height: 420px; flex-direction: column; justify-content: center; gap: 18px; }
+  .slide.on { display: flex; }
+  @media (min-width: 768px) { .slide { aspect-ratio: 16 / 9; min-height: 0; padding: 48px 64px; } }
+  .deck.presenting { position: fixed; inset: 0; z-index: 100; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; border-radius: 0; border: 0; }
+  .deck.presenting .slide { aspect-ratio: auto; flex: 1; padding: 6vh 8vw; font-size: 1.25em; }
+  .exit-hint { display: none; }
+  .deck.presenting .exit-hint { display: block; position: absolute; top: 12px; right: 16px; font-size: 12px; color: #9ca3af; border: 1px solid #343a46; border-radius: 6px; padding: 4px 10px; background: #0f1116; cursor: pointer; z-index: 1; }
+  .big { font-size: clamp(26px, 4vw, 44px); line-height: 1.1; font-weight: 700; color: #fff; }
+  .mid { font-size: clamp(18px, 2.2vw, 26px); line-height: 1.25; font-weight: 600; color: #fff; }
+  .kick { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #6b7280; }
+  .bar { position: relative; height: 26px; border-radius: 8px; background: #1f232b; overflow: hidden; }
+  .fill { position: absolute; inset: 0 auto 0 0; border-radius: 8px; }
+  .tick { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #34d399; }
+  .navbtn { width: 40px; height: 40px; border-radius: 999px; border: 1px solid #343a46; background: #0f1116; color: #e5e7eb; font-size: 18px; }
+  .navbtn:disabled { opacity: .3; }
+  .ok { color: #34d399; } .bad { color: #f87171; } .meh { color: #fbbf24; }
+</style>
+</head>
+<body class="min-h-screen">
+<main class="max-w-5xl mx-auto px-4 pt-8 pb-32 space-y-12">
+
+<!-- THE DECK. Five to eight slides. One idea per slide, shown rather than argued:
+     bars, before/after, side-by-side, a mock, a big number. Invented example data only. -->
+<section class="space-y-3" id="deck-section">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 class="text-xl font-semibold text-white">{{The short version}}</h2>
+    <p class="text-xs text-gray-500">{{← → to move · F for full screen}}</p>
+  </div>
+  <div class="deck" id="deck" tabindex="0">
+    <button type="button" class="exit-hint" id="exit-present">{{Esc · exit}}</button>
+
+    <!-- 1. Title: the proposal in one sentence. -->
+    <div class="slide on">
+      <p class="kick">{{Proposal · Product}}</p>
+      <p class="big">{{The proposal in a few words}}</p>
+      <p class="text-gray-300 text-lg max-w-2xl">{{One sentence: what changes, for whom.}}</p>
+    </div>
+
+    <!-- 2. Today: the problem as a picture or one big number. -->
+    <div class="slide">
+      <p class="kick">{{Today}}</p>
+      <p class="mid">{{The problem in one line}}</p>
+      <div class="app p-4 flex flex-wrap items-center gap-4">
+        <p class="big bad">{{8 of 10}}</p>
+        <p class="text-gray-300 max-w-md">{{What the number means.}}</p>
+      </div>
+    </div>
+
+    <!-- 3. Comparison: today vs with the proposal, same example, as bars. -->
+    <div class="slide">
+      <p class="kick">{{Today versus with the proposal · invented example}}</p>
+      <div class="space-y-5">
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm"><span class="text-gray-300">{{Today}}</span><span class="bad font-semibold">{{Outcome}}</span></div>
+          <div class="bar"><div class="fill bg-sky-500" style="width:100%"></div></div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between text-sm"><span class="text-gray-300">{{With the proposal}}</span><span class="ok font-semibold">{{Outcome}}</span></div>
+          <div class="bar"><div class="fill bg-sky-500" style="width:80%"></div><div class="tick" style="left:80%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. The mock: what the user will actually see, in the product's own UI language. -->
+    <div class="slide">
+      <p class="kick">{{What it looks like}}</p>
+      <div class="app p-4">{{Mock markup}}</div>
+    </div>
+
+    <!-- 5. Alternatives: one card each, verdict in the title. -->
+    <div class="slide">
+      <p class="kick">{{The alternatives}}</p>
+      <div class="grid md:grid-cols-2 gap-3">
+        <div class="app p-4" style="border-color:#047857"><p class="text-white font-semibold">{{Option}} <span class="ok">· {{recommended}}</span></p><p class="text-sm text-gray-400">{{One line why.}}</p></div>
+        <div class="app p-4"><p class="text-white font-semibold">{{Option}} <span class="bad">· {{no}}</span></p><p class="text-sm text-gray-400">{{One line why.}}</p></div>
+      </div>
+    </div>
+
+    <!-- Last: what it takes, numbered, three items at most. -->
+    <div class="slide">
+      <p class="kick">{{What it takes}}</p>
+      <div class="space-y-3 text-lg text-gray-200">
+        <p><span class="ok font-semibold">1.</span> {{Step}}</p>
+      </div>
+    </div>
+
+  </div>
+  <div class="flex items-center justify-center gap-4">
+    <button type="button" class="navbtn" id="prev" aria-label="{{Previous}}">←</button>
+    <span id="counter" class="text-sm text-gray-400 w-14 text-center"></span>
+    <button type="button" class="navbtn" id="next" aria-label="{{Next}}">→</button>
+    <button type="button" class="text-xs px-3 py-1 rounded-md border border-[#343a46] text-gray-300" id="fs">{{Full screen}}</button>
+  </div>
+</section>
+
+<!-- THE DETAILS. Short sections, bullets and tables, each gets a comment box.
+     Settled decisions are stated as decided ("Decided:"), never asked. -->
+<section class="space-y-3">
+  <p class="kick">{{Details}}</p>
+  <h2 class="text-xl font-semibold text-white">{{How it works}}</h2>
+  <ul class="list-disc pl-6 text-sm text-gray-300 space-y-1">
+    <li>{{Point}}</li>
+  </ul>
+</section>
+
+<section class="space-y-3">
+  <h2 class="text-xl font-semibold text-white">{{The alternatives}}</h2>
+  <div class="overflow-x-auto app">
+    <table class="w-full text-sm">
+      <thead class="text-left text-gray-400 border-b border-[#262a33]"><tr><th class="p-3">{{Option}}</th><th class="p-3">{{Verdict}}</th><th class="p-3">{{Why}}</th></tr></thead>
+      <tbody class="divide-y divide-[#1f232b] text-gray-300">
+        <tr><td class="p-3">{{Option}}</td><td class="p-3 ok">{{Proposal}}</td><td class="p-3">{{Why}}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="space-y-3">
+  <h2 class="text-xl font-semibold text-white">{{Not included now}}</h2>
+  <ul class="list-disc pl-6 text-sm text-gray-300 space-y-1">
+    <li>{{Non-goal}}</li>
+  </ul>
+</section>
+
+<!-- OPTIONAL: only when the sender needs an answer to proceed. Few and real;
+     recommended option first, pre-checked, marked "(recommended)". Delete the whole
+     section when nothing has to be decided by the reader. -->
+<section class="space-y-4" id="questions">
+  <h2 class="text-xl font-semibold text-white">{{Needs your answer}}</h2>
+
+  <form data-lavish-question="A" class="app p-4 space-y-2" onsubmit="event.preventDefault(); const v=new FormData(event.currentTarget).get('A'); if(v&&window.lavish) window.lavish.queuePrompt('Question A: '+v,{tag:'choice',element:event.currentTarget,data:{question:'A',answer:v}});">
+    <p class="text-white font-medium">{{A · Question}}</p>
+    <label class="flex gap-2 text-sm"><input type="radio" name="A" value="{{Option 1 (recommended)}}" checked> {{Option 1 (recommended)}}</label>
+    <label class="flex gap-2 text-sm"><input type="radio" name="A" value="{{Option 2}}"> {{Option 2}}</label>
+    <button type="submit" class="text-xs px-3 py-1 rounded-md bg-gray-100 text-gray-900">Skicka svar</button>
+  </form>
+
+</section>
+
+<section class="space-y-2">
+  <h2 class="text-xl font-semibold text-white">{{Next steps}}</h2>
+  <ol class="list-decimal pl-6 text-sm text-gray-300 space-y-1">
+    <li>{{Step}}</li>
+  </ol>
+</section>
+
+</main>
+<!-- Always-visible feedback bar: the one action the reader must not miss. -->
+<div id="feedback-bar" class="fixed bottom-0 inset-x-0 z-50 border-t border-[#343a46] bg-[#111318]/95 backdrop-blur">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+    <span id="feedback-count" class="text-sm text-gray-300"></span>
+    <span id="copy-status" class="text-sm text-emerald-400" role="status" aria-live="polite"></span>
+    <button type="button" id="copy-all" class="ml-auto text-sm px-4 py-2 rounded-md bg-gray-100 text-gray-900 font-semibold shadow">{{Copy my answers and comments}}</button>
+  </div>
+</div>
+<script>
+  // Slide deck: arrows, buttons, swipe; F or the button to present. Keys are
+  // ignored while typing in a comment box or on a radio button. Space is not
+  // bound: on a focused button it would also fire that button's click.
+  const slides = [...document.querySelectorAll('#deck .slide')];
+  const deck = document.getElementById('deck');
+  let current = 0;
+  const show = (i) => {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, j) => s.classList.toggle('on', j === current));
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    document.getElementById('prev').disabled = current === 0;
+    document.getElementById('next').disabled = current === slides.length - 1;
+  };
+  document.getElementById('prev').addEventListener('click', () => show(current - 1));
+  document.getElementById('next').addEventListener('click', () => show(current + 1));
+  // Presenting = the deck covers the viewport via CSS, which works everywhere,
+  // including inside an iframe (the Lavish viewer) where real fullscreen is
+  // refused. Real fullscreen is then asked for on top, best effort, to hide
+  // the browser's own bars. Rejected: requestFullscreen on the deck alone -
+  // the button did nothing for its first reader (2026-12-03), and an iframe
+  // without allowfullscreen refuses it without any error.
+  const presenting = () => deck.classList.contains('presenting');
+  const enterPresent = () => {
+    deck.classList.add('presenting');
+    deck.focus();
+    const request = document.documentElement.requestFullscreen?.();
+    if (request) { request.catch(() => {}); }
+  };
+  const exitPresent = () => {
+    deck.classList.remove('presenting');
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); }
+  };
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) { deck.classList.remove('presenting'); }
+  });
+  document.getElementById('fs').addEventListener('click', enterPresent);
+  document.getElementById('exit-present').addEventListener('click', (e) => { e.stopPropagation(); exitPresent(); });
+  deck.addEventListener('click', (e) => {
+    if (presenting()) { show(e.clientX > innerWidth / 2 ? current + 1 : current - 1); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && presenting()) { exitPresent(); return; }
+    if (e.target.closest?.('textarea, input')) { return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); show(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(current - 1); }
+    if (e.key === 'f' || e.key === 'F') { presenting() ? exitPresent() : enterPresent(); }
+  });
+  let touchX = null;
+  deck.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  deck.addEventListener('touchend', (e) => {
+    if (touchX === null) { return; }
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) { show(dx < 0 ? current + 1 : current - 1); }
+    touchX = null;
+  });
+  show(0);
+</script>
+<script>
+  window.addEventListener('load', () => {
+    if (!window.lavish) {
+      document.querySelectorAll('form[data-lavish-question] button[type=submit]').forEach((b) => b.remove());
+    }
+  });
+</script>
+<script>
+  // Change STORE per proposal so two proposals in one browser keep separate drafts.
+  const STORE = '{{proposal-slug}}-comments';
+  const COMMENT_LABEL = '{{Comment on}}';
+  const COMMENT_PLACEHOLDER = '{{Write freely: what is missing, what is wrong, what would you change?}}';
+  const COPIED = '{{Copied.}}';
+  const COPY_MANUALLY = '{{Copy the text below.}}';
+  const SEND_TO = '{{send it to <sender> when you are done}}';
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } };
+  const save = (all) => { try { localStorage.setItem(STORE, JSON.stringify(all)); } catch {} };
+  const drafts = load();
+  document.querySelectorAll('main > section').forEach((section, i) => {
+    const heading = section.querySelector('h1, h2')?.textContent.trim() || 'Section ' + (i + 1);
+    const key = 's' + i;
+    const box = document.createElement('div');
+    box.className = 'section-comment mt-2';
+    box.innerHTML = '<label class="block text-xs text-gray-500 mb-1"></label>' +
+      '<textarea rows="2" class="w-full rounded-md border border-[#343a46] bg-[#0f1116] px-3 py-2 text-sm text-gray-100 placeholder:text-gray-600"></textarea>';
+    box.querySelector('label').textContent = COMMENT_LABEL + ' "' + heading + '"';
+    const ta = box.querySelector('textarea');
+    ta.placeholder = COMMENT_PLACEHOLDER;
+    ta.dataset.heading = heading;
+    ta.value = drafts[key] || '';
+    ta.addEventListener('input', () => { const all = load(); all[key] = ta.value; save(all); });
+    section.appendChild(box);
+  });
+  const hasQuestions = document.querySelector('[data-lavish-question]') !== null;
+  const updateCount = () => {
+    const parts = [];
+    if (hasQuestions) {
+      parts.push(document.querySelectorAll('[data-lavish-question] input[type=radio]:checked').length + ' {{answers}}');
+    }
+    parts.push([...document.querySelectorAll('.section-comment textarea')].filter((ta) => ta.value.trim()).length + ' {{comments}}');
+    parts.push(SEND_TO);
+    document.getElementById('feedback-count').textContent = parts.join(' · ');
+  };
+  document.addEventListener('input', updateCount);
+  document.addEventListener('change', updateCount);
+  updateCount();
+  document.getElementById('copy-all').addEventListener('click', async () => {
+    const out = [];
+    for (const q of document.querySelectorAll('[data-lavish-question]')) {
+      const title = q.querySelector('p')?.textContent.trim() || q.getAttribute('data-lavish-question');
+      const picked = q.querySelector('input[type=radio]:checked');
+      if (picked) { out.push(title + '\n  ' + picked.value); }
+    }
+    const comments = [...document.querySelectorAll('.section-comment textarea')]
+      .filter((ta) => ta.value.trim())
+      .map((ta) => '- ' + ta.dataset.heading + '\n  ' + ta.value.trim().split('\n').join('\n  '));
+    if (comments.length) {
+      if (out.length) { out.push('---'); }
+      out.push(...comments);
+    }
+    const text = out.join('\n\n');
+    const status = document.getElementById('copy-status');
+    // Clipboard API first; it is blocked in some frames and file views, so fall
+    // back to a hidden textarea and execCommand. Only if both fail is the text
+    // shown for manual copying.
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+    if (!copied) {
+      const hidden = document.createElement('textarea');
+      hidden.value = text;
+      hidden.setAttribute('readonly', '');
+      hidden.style.position = 'fixed';
+      hidden.style.left = '-10000px';
+      document.body.append(hidden);
+      hidden.select();
+      try { copied = document.execCommand('copy'); } catch {}
+      hidden.remove();
+    }
+    document.getElementById('manual-copy')?.remove();
+    if (copied) { status.textContent = COPIED; return; }
+    const box = document.createElement('textarea');
+    box.id = 'manual-copy';
+    box.value = text; box.rows = 6; box.className = 'w-full bg-black text-gray-200 p-2';
+    document.getElementById('copy-all').parentElement.after(box);
+    box.select();
+    status.textContent = COPY_MANUALLY;
+  });
+</script>
+</body>
+</html>

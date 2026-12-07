@@ -1,1 +1,5 @@
 ﻿node_modules/
+
+# Machine-specific overrides beside a skill. Tracked in the private notes repo, never here.
+LOCAL.md
+local.json
