@@ -1,8 +1,8 @@
 ---
 name: present-instructions
 description: >-
-  Render a step-by-step procedure — a runbook, setup guide, cutover plan, or any
-  "here's what to do" list the user will EXECUTE over time — as a self-contained,
+  Render a step-by-step procedure - a runbook, setup guide, cutover plan, or any
+  "here's what to do" list the user will EXECUTE over time - as a self-contained,
   interactive HTML checklist page (tickable steps, a per-step explanation of what
   AND why, exact commands, ownership badges, a progress counter) instead of a wall
   of chat text. Use when the user asks for instructions / steps / a runbook / a
@@ -10,26 +10,26 @@ description: >-
   whenever you're about to hand over a multi-step manual procedure (esp. ops /
   setup / deploy / migration steps split between the user and the assistant).
   Distinct from `summary-page` (which reports what was DONE); this presents what
-  is TO BE DONE. Global skill — applies in every project.
+  is TO BE DONE. Global skill - applies in every project.
 ---
 
 # Present Instructions
 
 Turns a multi-step procedure into a self-contained interactive HTML page the user
-can work through and tick off — each step explained (what + why), with the exact
-command and who owns it — instead of a hard-to-follow wall of chat text. The file
+can work through and tick off - each step explained (what + why), with the exact
+command and who owns it - instead of a hard-to-follow wall of chat text. The file
 is overwritten in place each run and opened in the default browser. Nothing is
 added to the project, so there's nothing to clean up or gitignore.
 
 ## When to use
 
 - The user asks for **instructions / steps / a runbook / a setup or cutover guide
-  / "a checklist I can tick"** — or you're about to hand over a manual procedure
+  / "a checklist I can tick"** - or you're about to hand over a manual procedure
   with more than ~3 steps, especially ops/setup/deploy/migration work that the
   user (or a mix of user + assistant) will carry out over time.
 - Prefer it whenever steps are **owned by different actors** (some by the user in
   a dashboard, some by the assistant), or when steps carry **warnings / ordering
-  that matters** — the page makes ownership, order, and "why" legible.
+  that matters** - the page makes ownership, order, and "why" legible.
 
 Do **not** use it for a one-off command or a two-line answer, or to report work
 already finished (that's `summary-page`).
@@ -39,7 +39,7 @@ names and who does what). The page is a companion, not a replacement.
 
 ## Where the file goes
 
-Always the same fixed path, overwritten every time — never a new filename per run:
+Always the same fixed path, overwritten every time - never a new filename per run:
 
 - Windows: `%TEMP%\claude-instructions.html`  (i.e. `C:\Users\<user>\AppData\Local\Temp\claude-instructions.html`)
 - macOS/Linux: `/tmp/claude-instructions.html`
@@ -59,9 +59,9 @@ Fixed path outside any project dir = never ends up in git. (Distinct from
 - **Group steps into phases** (logical stages, e.g. "Finish setup", "Validate",
   "Cut over", "Steady state"). A phase carries a one-line "who / when".
 - **Every step = checkbox + short imperative title + a "why" + the exact action.**
-  The *why* is non-negotiable — a step the user doesn't understand is a step they
+  The *why* is non-negotiable - a step the user doesn't understand is a step they
   do wrong. Put commands in `<pre><code>` blocks, one action per block, no `$`
-  prompt. Never invent a command or a URL you're unsure of — say "your prod URL"
+  prompt. Never invent a command or a URL you're unsure of - say "your prod URL"
   and show the shape, or point to the canonical doc.
 - **Ownership badges** so it's obvious who acts: e.g. `you (ops)`, `assistant`,
   `done`, `löpande`. Steps the assistant will do are listed too (so the user sees
@@ -72,7 +72,7 @@ Fixed path outside any project dir = never ends up in git. (Distinct from
   step strikes its title and dims its body.
 - **Match the user's language** (write the steps in the language the conversation
   is in).
-- **Self-contained**: opened via `file://`, so NO external CSS/JS/fonts/images —
+- **Self-contained**: opened via `file://`, so NO external CSS/JS/fonts/images -
   inline everything. Reset state each open is fine (it's a working session).
 - Keep the same dark aesthetic as `summary-page` for family resemblance.
 
@@ -87,7 +87,7 @@ Delete phases that don't apply. Keep the `<style>` and `<script>` as-is.
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runbook — {{TITLE}}</title>
+<title>Runbook - {{TITLE}}</title>
 <style>
   :root {
     --bg:#12141a; --panel:#1b1e27; --panel2:#151821; --text:#e6e8ef; --muted:#9aa0b0;
