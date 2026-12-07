@@ -2,7 +2,7 @@
 
 A curated sample of personal [Claude Code](https://docs.claude.com/en/docs/claude-code) skills - instruction files that teach Claude a specific workflow and when to trigger it automatically.
 
-These 10 are pulled from a larger personal/work skill library and picked to show range: everyday dev workflow automation, multi-agent orchestration design, leadership coaching, and small self-contained tooling. A couple reference "an orchestrator app I maintain" without naming it - that's a private project, kept out of this sample deliberately, not an oversight.
+These 15 are pulled from a larger personal/work skill library and picked to show range: everyday dev workflow automation, multi-agent orchestration design, leadership coaching, and small self-contained tooling. A couple reference "an orchestrator app I maintain" without naming it - that's a private project, kept out of this sample deliberately, not an oversight.
 
 ## What's here
 
@@ -15,6 +15,9 @@ These 10 are pulled from a larger personal/work skill library and picked to show
 | [`pr`](dev-workflow/pr/SKILL.md) | "/pr", "ship this branch" | Reviews the diff for bugs, commits, pushes, opens the PR with a summary and test plan. |
 | [`skill-builder`](dev-workflow/skill-builder/SKILL.md) | "make a skill for this" | Turns a repeated workflow into a new skill via a short interview, then writes the file. |
 | [`triage`](dev-workflow/triage/SKILL.md) | "clean up my sessions", "triage my board" | Surveys sessions and task board, proposes a cleanup batch - read-only, human approves every action. |
+| [`pr-triage`](dev-workflow/pr-triage/SKILL.md) | "review this PR", "what should I look at in this diff" | Triage for someone else's change: ranks it by what a failure would cost, answers what git and the PR text can answer without reading code, then reads only the critical intersection and names the evidence that would make the change believable. |
+| [`can-it-fail`](dev-workflow/can-it-fail/SKILL.md) | "does this test actually catch anything", before trusting a new check | Proves a check can fail before it is trusted. Installs a mutation run (break the code on purpose; a check that stays green is the finding) and a known-open register (a reproduction of an unfixed bug reports `open`, and fails the suite the day it starts passing). Ships with its scripts. |
+| [`docs-drift`](dev-workflow/docs-drift/SKILL.md) | "do the docs still match the code", before archiving or handing over a repo | Finds documentation that names a file, folder or path the history once had and no longer has, and reports each finding with the commit that removed it and the likely new location. Settles only what a machine can settle. |
 
 ### orchestration
 
@@ -22,6 +25,7 @@ These 10 are pulled from a larger personal/work skill library and picked to show
 |---|---|---|
 | [`council`](orchestration/council/SKILL.md) | "let two AIs debate this", "council on X" | Adversarial multi-agent debate - opposed advocates, a prosecutor attacking all of them, a judge that must pick one answer and name its own strongest objection. Built to defeat the failure mode where two LLM instances told to "discuss" just agree with each other. |
 | [`ship-review`](orchestration/ship-review/SKILL.md) | "review this before I ship it", "/ship-review" | Adversarial pre-ship review pipeline: independent fresh-context reviewer, required E2E evidence, fix-or-escalate, stops short of pushing. Includes a 15-item failure catalog of real historical near-misses the pipeline was built to catch. |
+| [`firstmate`](orchestration/firstmate/SKILL.md) | "/firstmate", "spin up a crew", "run these in parallel" | Turns the session into a coordinator: splits a request into crewmates, dispatches each as a background agent in its own git worktree, stays quiet while they run, then reports outcomes and escalates only real decisions. Tears down every worktree it created in the same session. |
 
 ### leadership
 
@@ -35,6 +39,7 @@ These 10 are pulled from a larger personal/work skill library and picked to show
 |---|---|---|
 | [`gdrive-pdf-extract`](tooling/gdrive-pdf-extract/SKILL.md) | reading a view-only Google Drive PDF | Extracts text from copy-protected PDFs by jumping a virtualized viewer to force lazy-loaded pages to render. |
 | [`summary-page`](tooling/summary-page/SKILL.md) | after a medium/large task, or "show as html" | Renders the end-of-task summary as a self-contained local HTML page instead of a wall of chat text. |
+| [`present-instructions`](tooling/present-instructions/SKILL.md) | "give me the steps", "a checklist I can tick off" | Renders a procedure the user will carry out over time - a runbook, setup guide, cutover plan - as an interactive HTML checklist with a what-and-why per step, exact commands, who owns each step and a progress counter. The counterpart to `summary-page`: that one shows what was done, this one what is to be done. |
 
 ## How to read a SKILL.md
 
@@ -49,4 +54,4 @@ description: one-line pitch + trigger phrases - this is what Claude matches agai
 (the actual instructions Claude follows once triggered)
 ```
 
-The frontmatter's `description` is what Claude Code uses to decide when to load the skill; the body is the workflow itself. No other files or tooling are required - a skill is just this one file.
+The frontmatter's `description` is what Claude Code uses to decide when to load the skill; the body is the workflow itself. Most skills here are just that one file; a few carry supporting files beside it - a format reference, or scripts the skill runs (`can-it-fail`, `docs-drift`).
